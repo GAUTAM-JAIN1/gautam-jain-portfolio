@@ -1,0 +1,18 @@
+/* The canvas is purely decorative. The original photograph keeps its crop. */
+.photo-dust{pointer-events:none;position:absolute;top:-24%;left:50%;transform:translateX(-50%);width:min(148%,98vw);height:148%;z-index:1}
+.portrait .location{z-index:3}
+.photo-frame.dissolving img{
+  -webkit-mask-image:radial-gradient(circle var(--cloud) at var(--spot),#0000 6%,#0005 39%,#000 100%);
+  mask-image:radial-gradient(circle var(--cloud) at var(--spot),#0000 6%,#0005 39%,#000 100%);
+}
+
+.loop-name{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.4vw,35px);margin:0 auto 26px;position:relative}
+.loop-name::before,.loop-name::after{content:"";flex:1;height:1px;background:var(--edge)}
+.loop-name>svg{width:min(50vw,560px);height:auto;overflow:visible}
+.loop-name span{display:grid;place-items:center;border:1px solid var(--outline);width:clamp(38px,4vw,58px);aspect-ratio:1;border-radius:50%;color:var(--secondary)}
+.loop-name span svg{width:56%;fill:none;stroke:currentColor;stroke-width:1.6;overflow:visible}
+.loop-name:hover span,.loop-name:focus-visible span{background:var(--light);color:var(--ink)}
+.loop-name:hover text,.loop-name:focus-visible text{stroke:#ccc}
+[data-motion=on] .loop-name span{transition:background .3s,color .3s}
+.loop-veil{position:fixed;inset:0;width:100%;height:100%;z-index:110;pointer-events:none}
+main{overflow-x:clip}
